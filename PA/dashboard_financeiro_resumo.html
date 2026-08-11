@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Financeiro — Resumo Completo</title>
+<style>
+:root {
+  --bg:#0b1020; --panel:#121a2d; --panel2:#18233a; --text:#edf2f7;
+  --muted:#9aa8bd; --green:#42d392; --red:#ff5c70; --yellow:#f6c453;
+  --blue:#6ea8fe; --border:#273550;
+}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(135deg,#080d19,#10192b);
+color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.container{max-width:1200px;margin:auto;padding:28px}
+header{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:24px}
+h1{margin:0;font-size:clamp(24px,4vw,38px)} h2{font-size:20px;margin:0 0 16px}
+.subtitle,.muted{color:var(--muted)} .tag{padding:8px 12px;border:1px solid var(--border);
+border-radius:999px;background:#111a2d;color:var(--blue);font-weight:700}
+.grid{display:grid;gap:16px} .kpis{grid-template-columns:repeat(4,1fr)}
+.card{background:rgba(18,26,45,.92);border:1px solid var(--border);border-radius:18px;padding:20px;
+box-shadow:0 10px 35px rgba(0,0,0,.18)} .kpi-label{color:var(--muted);font-size:13px}
+.kpi-value{font-size:28px;font-weight:800;margin-top:8px} .negative{color:var(--red)} .positive{color:var(--green)}
+.two{grid-template-columns:1.1fr .9fr;margin-top:16px} .section{margin-top:16px}
+.bar{height:12px;background:#26334c;border-radius:99px;overflow:hidden;margin:8px 0 14px}
+.fill{height:100%;border-radius:99px} .row{display:flex;justify-content:space-between;gap:15px}
+.insights{grid-template-columns:repeat(3,1fr)} .alert{border-left:4px solid var(--red)}
+.warning{border-left:4px solid var(--yellow)} .action{border-left:4px solid var(--green)}
+table{width:100%;border-collapse:collapse} th,td{padding:12px;border-bottom:1px solid var(--border);text-align:left}
+th{color:var(--muted);font-size:13px} .timeline{display:flex;align-items:end;gap:10px;height:240px;padding-top:20px}
+.point{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+.column{width:100%;max-width:70px;border-radius:8px 8px 2px 2px;min-height:4px}
+.redcol{background:var(--red)} .greencol{background:var(--green)}
+.small{font-size:12px;color:var(--muted);text-align:center}
+.footer{margin-top:20px;color:var(--muted);font-size:12px}
+@media(max-width:900px){.kpis,.insights,.two{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.container{padding:16px}.kpis,.insights,.two{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div>
+    <h1>Dashboard Financeiro</h1>
+    <div class="subtitle">Resumo consolidado da planilha + especificação técnica do Web App</div>
+  </div>
+  <div class="tag">Referência: 08/2026</div>
+</header>
+
+<section class="grid kpis">
+  <div class="card"><div class="kpi-label">Renda Total</div><div class="kpi-value positive">R$ 1.191,70</div></div>
+  <div class="card"><div class="kpi-label">Despesas Totais</div><div class="kpi-value negative">R$ 1.664,09</div></div>
+  <div class="card"><div class="kpi-label">Balanço Líquido</div><div class="kpi-value negative">−R$ 472,39</div></div>
+  <div class="card"><div class="kpi-label">Investimentos / Caixa</div><div class="kpi-value">R$ 86,70</div></div>
+</section>
+
+<section class="grid two section">
+  <div class="card">
+    <h2>Onde está o dinheiro?</h2>
+    <div class="row"><b>Cartões — R$ 973,96</b><b>81,7%</b></div>
+    <div class="bar"><div class="fill" style="width:81.7%;background:var(--red)"></div></div>
+    <div class="row"><b>Família — R$ 499,34</b><b>41,9%</b></div>
+    <div class="bar"><div class="fill" style="width:41.9%;background:var(--yellow)"></div></div>
+    <div class="row"><b>Faculdade — R$ 190,79</b><b>16,0%</b></div>
+    <div class="bar"><div class="fill" style="width:16%;background:var(--blue)"></div></div>
+    <div class="row"><b>Ativos / Caixa — R$ 86,70</b><b>7,3%</b></div>
+    <div class="bar"><div class="fill" style="width:7.3%;background:var(--green)"></div></div>
+    <p class="muted">As porcentagens são relações com a renda mensal, portanto podem somar mais de 100%.</p>
+  </div>
+
+  <div class="card">
+    <h2>Composição financeira</h2>
+    <table>
+      <tr><th>Entrada</th><td>Salário: R$ 1.020,00</td></tr>
+      <tr><th>Entrada</th><td>Renda extra: R$ 171,70</td></tr>
+      <tr><th>Cartão</th><td>Inter: R$ 576,07</td></tr>
+      <tr><th>Cartão</th><td>Nubank: R$ 397,89 — 10 parcelas</td></tr>
+      <tr><th>Educação</th><td>Faculdade: R$ 190,79</td></tr>
+      <tr><th>Família</th><td>Notebook: R$ 354,90 — 6 parcelas</td></tr>
+      <tr><th>Família</th><td>Celular: R$ 144,44 — 6 parcelas</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="grid insights section">
+  <div class="card alert"><h2>🔴 Déficit imediato</h2>
+    <p>As despesas superam a renda em <b>R$ 472,39</b>. O orçamento está operando no vermelho.</p>
+  </div>
+  <div class="card warning"><h2>⚠️ Principal risco</h2>
+    <p>Os cartões consomem <b>81,7%</b> da renda, totalizando <b>R$ 973,96</b>.</p>
+  </div>
+  <div class="card action"><h2>💡 Plano de ação</h2>
+    <p>Evitar novos parcelamentos, reorganizar custos familiares e buscar renda extra contínua.</p>
+  </div>
+</section>
+
+<section class="card section">
+<h2>Previsão de recuperação</h2>
+<p class="muted">Mantendo a renda prevista da planilha e considerando o encerramento das parcelas.</p>
+<div class="timeline">
+<div class="point"><div class="small">08/2026</div><div class="column redcol" style="height:150,0px"></div><div class="small">R$ -472,39</div></div><div class="point"><div class="small">09/2026</div><div class="column redcol" style="height:150,0px"></div><div class="small">R$ -472,39</div></div><div class="point"><div class="small">10/2026</div><div class="column redcol" style="height:150,0px"></div><div class="small">R$ -472,39</div></div><div class="point"><div class="small">11/2026</div><div class="column redcol" style="height:150,0px"></div><div class="small">R$ -472,39</div></div><div class="point"><div class="small">12/2026</div><div class="column redcol" style="height:150,0px"></div><div class="small">R$ -472,39</div></div><div class="point"><div class="small">01/2027</div><div class="column greencol" style="height:8,557547788903237px"></div><div class="small">R$ 26,95</div></div><div class="point"><div class="small">02/2027</div><div class="column greencol" style="height:8,557547788903237px"></div><div class="small">R$ 26,95</div></div><div class="point"><div class="small">06/2027</div><div class="column greencol" style="height:134,90124685111877px"></div><div class="small">R$ 424,84</div></div>
+</div>
+<div class="row"><span><b>01/2027:</b> parcelas de Notebook e Celular encerradas → <span class="positive">+R$ 26,95</span></span>
+<span><b>06/2027:</b> Nubank encerrado → <span class="positive">+R$ 424,84</span></span></div>
+</section>
+
+<section class="card section">
+<h2>Ativos e metas</h2>
+<div class="grid two">
+  <div>
+    <h3>Ativos / Caixa — R$ 86,70</h3>
+    <p>Bitcoin: R$ 18,05 · Caixa Geral: R$ 43,65 · A+: R$ 25,00</p>
+  </div>
+  <div>
+    <h3>Reservas planejadas — R$ 312,06</h3>
+    <p>Viagem Salinas: R$ 112,06 · Viagem Mintag: R$ 100,00 · Passe/Transporte: R$ 100,00</p>
+  </div>
+</div>
+</section>
+
+<section class="card section">
+<h2>Estrutura prevista para o Web App</h2>
+<p>O documento de especificação define um dashboard responsivo com modo Dark/Light, seleção de mês/ano, filtro global entre todos/receitas/despesas, cards de KPI, gráfico de alocação, categorias, diagnóstico de problemas e simulador temporal. A implementação pode usar HTML5/CSS3/JavaScript ou React/Vue/Tailwind, com Chart.js, ApexCharts ou Recharts, e hospedagem em GitHub Pages, Vercel ou Netlify.</p>
+</section>
+
+<div class="footer">
+Fonte: Dashboard_Financeiro_Completo.xlsx e especificação_dashboard_web.md. Valores e regras apresentados conforme os arquivos fornecidos.
+</div>
+</div>
+</body>
+</html>
